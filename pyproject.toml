@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "papercode-agent"
+version = "0.1.0"
+description = "A paper-code joint analysis agent based on LangGraph."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "pymupdf>=1.24.0",
+    "langgraph>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "openai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+    "httpx>=0.27.0",
+]
+embeddings = [
+    "sentence-transformers>=5.1.0",
+    "transformers>=4.51.0",
+    "torch>=2.0.0",
+    "accelerate>=0.30.0",
+]
+vectorstore = [
+    "chromadb>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"

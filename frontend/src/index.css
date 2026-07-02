@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #fbfaf7;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.source-paper {
+  background:
+    linear-gradient(90deg, rgba(31, 78, 121, 0.12) 0 1px, transparent 1px)
+      2.25rem 0 / 1px 100% no-repeat,
+    #fff;
+  border: 1px solid #ded8ce;
+  padding: 2rem 2rem 2rem 3.5rem;
+  min-height: 380px;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .source-paper {
+    padding: 1.25rem;
+    background: #fff;
+  }
+}
